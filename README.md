@@ -16,6 +16,21 @@ $$
 
 The RMS is exact too, so the THD includes every harmonic.
 
+## Terms
+
+PWM (pulse-width modulation) builds a sine wave from fast switching. A sine reference is compared with triangular carrier waves, and each crossing switches the inverter. The four schemes differ only in how the carriers are arranged:
+
+Scheme	Carrier arrangement
+PS (phase-shifted)	Same height, shifted in time from cell to cell
+IPD (in-phase disposition)	Stacked vertically, all in step
+POD (phase opposition disposition)	Stacked, those above zero opposite to those below
+APOD (alternate phase opposition disposition)	Stacked, each one opposite to its neighbours
+
+Two numbers measure how far the output is from a pure sine (lower is better), where $V_n$ is the amplitude of harmonic $n$:
+
+THD (total harmonic distortion): all the unwanted harmonics relative to the fundamental, $\sqrt{\sum_{n\ge2} V_n^2}\,/\,V_1$.
+WTHD (weighted THD): the same, with each harmonic divided by its order, $\sqrt{\sum_{n\ge2} (V_n/n)^2}\,/\,V_1$. Motors and filters smooth out high frequencies, so this better reflects the distortion left in the current.
+
 ## Results (3 cells, modulation index 0.9, carrier ratio 15)
 
 | Scheme | Line THD | Weighted THD | Power share per cell | Transitions per cycle |
